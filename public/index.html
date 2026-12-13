@@ -449,11 +449,6 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <button class="btn" id="copy"><span class="en-only">Copy Address</span><span class="ta-only">முகவரி நகலெடு</span></button>
     </div>
 
-    <a class="venue-photo rv sc" target="_blank" rel="noopener" aria-label="Open H.P.M. Paradise Kalyana Mahal in Google Maps" href="https://www.google.com/maps/search/?api=1&query=H.P.M.+Paradise+Kalyana+Mahal+Ambattur+Industrial+Estate+Chennai+600053">
-      <img src="/assets/aistudio/0e5634c1-11ed-492d-95b5-976504d848e0_9990c90a.webp" alt="H.P.M. Paradise Kalyana Mahal, Ambattur" loading="lazy">
-      <span><span class="en-only">Tap the photo to open the venue in Google Maps</span><span class="ta-only">படத்தைத் தொடங்கி Google Maps-ல் இடத்தைத் திறக்கவும்</span></span>
-    </a>
-
     <div class="map rv sc">
       <iframe title="Venue map — H.P.M. Paradise Kalyana Mahal, Ambattur" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="https://maps.google.com/maps?q=H.P.M.+Paradise+Kalyana+Mahal+Ambattur+Industrial+Estate+Chennai+600053&output=embed"></iframe>
@@ -584,16 +579,22 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   /* ================= MUSIC ================= */
   let music=null;
   function startMusic(){
-    if(music||!MUSIC)return;
-    music=new Audio(MUSIC);music.loop=true;music.volume=0;music.preload="auto";
-    const go=music.play();if(go&&go.catch)go.catch(()=>{});
-    let v=0;const iv=setInterval(()=>{v+=.02;if(!soundOn){clearInterval(iv);return}music.volume=Math.min(.55,v);if(v>=.55)clearInterval(iv)},120);
+    if(!MUSIC)return;
+    if(!music){music=new Audio(MUSIC);music.loop=true;music.volume=.55;music.preload="auto";music.setAttribute("playsinline","");}
+    const attempt=music.play();
+    if(attempt&&attempt.catch)attempt.catch(err=>{console.warn("Invitation music could not start:",err);});
   }
   function setSound(on){
-    soundOn=on;$("snd").setAttribute("aria-pressed",on);
-    if(music){if(on){music.volume=.55;music.play().catch(()=>{})}else music.pause()}
+    soundOn=on;$("snd").setAttribute("aria-pressed",String(on));
+    if(on){startMusic();}else if(music){music.pause();}
   }
-  $("snd").addEventListener("click",()=>{initAudio();const next=!soundOn;if(next){soundOn=true;sfx.soft()}setSound(next)});
+  $("snd").addEventListener("click",()=>{
+    initAudio();
+    if(soundOn&&music&&music.paused){startMusic();return;}
+    const next=!soundOn;
+    if(next)sfx.soft();
+    setSound(next);
+  });
   document.addEventListener("visibilitychange",()=>{if(!music)return;if(document.hidden)music.pause();else if(soundOn)music.play().catch(()=>{})});
 
   /* ================= PARTICLES + SPARKLE BURSTS ================= */
