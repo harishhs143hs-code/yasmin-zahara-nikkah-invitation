@@ -132,10 +132,10 @@ body.ta .hint p{letter-spacing:.05em;font-size:15px}
 .arch .in{border:1px solid rgba(212,175,90,.25);border-radius:999px 999px 0 0;padding:92px 22px 46px}
 .emblem{position:absolute;left:50%;top:26px;translate:-50% 0;width:64px;transform:translateZ(50px);filter:drop-shadow(0 0 14px rgba(255,220,120,.8))}
 .emblem svg{width:100%;display:block;animation:halo 4s ease-in-out infinite}
-.names{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05;margin-top:16px}
-.names .n{display:block;font-size:clamp(50px,14.5vw,80px)}
+.names{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05;margin-top:16px;max-width:100%}
+.names .n{display:block;font-size:clamp(38px,12.5vw,80px);letter-spacing:-.02em;white-space:nowrap}
 .names .with{display:block;font:italic 500 22px "Cormorant Garamond",serif;color:var(--gold);margin:4px 0;-webkit-text-fill-color:var(--gold)}
-body.ta .names .n{font-family:"Noto Serif Tamil",serif;font-weight:700;font-size:clamp(26px,7.4vw,40px);line-height:1.45}
+body.ta .names .n{font-family:"Noto Serif Tamil",serif;font-weight:700;font-size:clamp(26px,7.4vw,40px);line-height:1.45;white-space:normal;overflow-wrap:anywhere}
 body.ta .names .with{font-family:"Noto Serif Tamil",serif;font-size:16px}
 .hero-date{font-size:21px;color:var(--gold-soft);margin-top:4px}
 body.ta .hero-date{font-size:16.5px}
@@ -185,8 +185,13 @@ body.ta .btn{font-size:14px}
 @keyframes rip{to{transform:scale(3.4);opacity:0}}
 
 /* ---------- map ---------- */
-.map{margin-top:28px;border:1px solid var(--gold);padding:7px;border-radius:200px 200px 6px 6px;background:rgba(28,15,51,.5);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.venue-photo{display:block;margin:28px auto 0;border:1px solid var(--gold);padding:7px;border-radius:200px 200px 8px 8px;background:rgba(28,15,51,.5);box-shadow:0 24px 50px rgba(0,0,0,.45);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.venue-photo:hover{transform:translateY(-4px);box-shadow:0 30px 58px rgba(0,0,0,.55),0 0 24px rgba(212,175,90,.2)}
+.venue-photo img{display:block;width:100%;height:260px;object-fit:cover;border-radius:190px 190px 4px 4px;filter:saturate(.9) contrast(1.03)}
+.venue-photo span{display:block;padding:10px 8px 4px;color:var(--gold-soft);font:600 15px "Cormorant Garamond",serif;letter-spacing:.04em}
+.map{margin-top:20px;border:1px solid var(--gold);padding:7px;border-radius:200px 200px 6px 6px;background:rgba(28,15,51,.5);box-shadow:0 24px 50px rgba(0,0,0,.45)}
 .map iframe{display:block;width:100%;height:340px;border:0;border-radius:190px 190px 4px 4px;filter:saturate(.8) contrast(1.03) hue-rotate(8deg)}
+@media(max-width:360px){.names .n{font-size:37px}.arch .in{padding-left:14px;padding-right:14px}.venue-photo img{height:220px}}
 
 /* ---------- dua ---------- */
 .dua .ar{font-size:clamp(26px,7.4vw,38px);line-height:1.9;margin:8px 0 14px}
@@ -442,6 +447,11 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <button class="btn" id="ics"><span>Apple / Outlook (.ics)</span></button>
       <button class="btn" id="copy"><span class="en-only">Copy Address</span><span class="ta-only">முகவரி நகலெடு</span></button>
     </div>
+
+    <a class="venue-photo rv sc" target="_blank" rel="noopener" aria-label="Open H.P.M. Paradise Kalyana Mahal in Google Maps" href="https://www.google.com/maps/search/?api=1&query=H.P.M.+Paradise+Kalyana+Mahal+Ambattur+Industrial+Estate+Chennai+600053">
+      <img src="https://images.pexels.com/photos/33485968/pexels-photo-33485968.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Decorated Indian wedding venue" loading="lazy">
+      <span><span class="en-only">Tap the photo to open the venue in Google Maps</span><span class="ta-only">படத்தைத் தொடங்கி Google Maps-ல் இடத்தைத் திறக்கவும்</span></span>
+    </a>
 
     <div class="map rv sc">
       <iframe title="Venue map — H.P.M. Paradise Kalyana Mahal, Ambattur" loading="lazy" referrerpolicy="no-referrer-when-downgrade"

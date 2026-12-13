@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Digital Nikkah invitation — Yasmin Zahara & Mohamed Eliyas",
   "scripts": {
-    "start": "npx serve ."
+    "start": "npx serve .",
+    "typecheck": "node -e \"const fs=require('fs');const html=fs.readFileSync('index.html','utf8');const script=html.match(/<script>([\\s\\S]*)<\\\\/script>/);if(!script)throw new Error('Embedded script not found');new Function(script[1]);\""
   }
 }
