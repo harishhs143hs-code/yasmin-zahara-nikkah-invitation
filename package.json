@@ -1,0 +1,9 @@
+{
+  "name": "nikkah-invitation",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Digital Nikkah invitation — Yasmin Zahara & Mohamed Eliyas",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}

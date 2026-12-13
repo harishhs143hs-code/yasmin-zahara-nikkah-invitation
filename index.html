@@ -625,7 +625,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     setTimeout(()=>intro.remove(),5200);
   }
   $("seal").addEventListener("click",openInvite);
-  intro.addEventListener("click",e=>{if(!reduce||true)openInvite()});
+  intro.addEventListener("click",()=>{if(!opened)openInvite()});
 
   /* ================= REVEAL ================= */
   function initReveal(){
