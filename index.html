@@ -90,8 +90,8 @@ body.ta .dock a,body.ta .dock button{font-size:10px}
 .env-back{position:absolute;inset:0;background:linear-gradient(160deg,#3a2068,#22124a);z-index:1}
 .env-card{position:absolute;left:5%;right:5%;top:7%;height:88%;z-index:2;background:linear-gradient(180deg,#3a2068,#1c0f33);border:1px solid var(--gold);padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;transition:transform 1.4s var(--ease) .8s;box-shadow:inset 0 0 0 4px rgba(28,15,51,.9),inset 0 0 0 5px rgba(212,175,90,.4)}
 #intro.open .env-card{transform:translateY(-62%) scale(1.04)}
-.env-card .calli{font-size:clamp(20px,6vw,26px)}
-.env-card .nm{font:400 clamp(30px,9vw,40px)/1.1 "Great Vibes",cursive}
+.env-card .calli{font-size:clamp(19px,5.6vw,26px);padding-inline:8px;line-height:1.65}
+.env-card .nm{font:400 clamp(24px,7.5vw,38px)/1.34 "Great Vibes",cursive;padding-inline:12px;max-width:100%}
 .env-card .sub{font-size:13px;letter-spacing:.25em;color:var(--gold)}
 .env-front{position:absolute;inset:0;z-index:3;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);background:linear-gradient(180deg,#3d2270,#26144d)}
 .env-lines{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
@@ -132,8 +132,8 @@ body.ta .hint p{letter-spacing:.05em;font-size:15px}
 .arch .in{border:1px solid rgba(212,175,90,.25);border-radius:999px 999px 0 0;padding:92px 22px 46px}
 .emblem{position:absolute;left:50%;top:26px;translate:-50% 0;width:64px;transform:translateZ(50px);filter:drop-shadow(0 0 14px rgba(255,220,120,.8))}
 .emblem svg{width:100%;display:block;animation:halo 4s ease-in-out infinite}
-.names{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05;margin-top:16px;max-width:100%}
-.names .n{display:block;font-size:clamp(30px,8vw,58px);letter-spacing:-.035em;white-space:nowrap;max-width:100%}
+.names{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.25;margin-top:16px;max-width:100%}
+.names .n{display:block;font-size:clamp(26px,7.6vw,49px);letter-spacing:-.02em;line-height:1.32;padding-inline:12px;white-space:normal;text-wrap:balance;max-width:100%}
 .names .with{display:block;font:italic 500 22px "Cormorant Garamond",serif;color:var(--gold);margin:4px 0;-webkit-text-fill-color:var(--gold)}
 body.ta .names .n{font-family:"Noto Serif Tamil",serif;font-weight:700;font-size:clamp(26px,7.4vw,40px);line-height:1.45;white-space:normal;overflow-wrap:anywhere}
 body.ta .names .with{font-family:"Noto Serif Tamil",serif;font-size:16px}
@@ -191,7 +191,8 @@ body.ta .btn{font-size:14px}
 .venue-photo span{display:block;padding:10px 8px 4px;color:var(--gold-soft);font:600 15px "Cormorant Garamond",serif;letter-spacing:.04em}
 .map{margin-top:20px;border:1px solid var(--gold);padding:7px;border-radius:200px 200px 6px 6px;background:rgba(28,15,51,.5);box-shadow:0 24px 50px rgba(0,0,0,.45)}
 .map iframe{display:block;width:100%;height:340px;border:0;border-radius:190px 190px 4px 4px;filter:saturate(.8) contrast(1.03) hue-rotate(8deg)}
-@media(max-width:360px){.names .n{font-size:37px}.arch .in{padding-left:14px;padding-right:14px}.venue-photo img{height:220px}}
+@media(max-width:420px){.arch .in{padding-left:14px;padding-right:14px}}
+@media(max-width:360px){.venue-photo img{height:220px}}
 
 /* ---------- dua ---------- */
 .dua .ar{font-size:clamp(26px,7.4vw,38px);line-height:1.9;margin:8px 0 14px}
@@ -349,9 +350,9 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <p class="gold ta-only rv" style="font-size:17px;font-weight:700;--d:.4s">நிக்காஹ் (எ) திருமண அழைப்பிதழ்</p>
 
       <div class="names">
-        <span class="n foil rv" style="--d:.55s"><span class="en-only">J. Yasmin Zahara</span><span class="ta-only">J. யாஸ்மின் ஜஹாரா</span></span>
+        <span class="n foil rv" style="--d:.55s"><span class="en-only" style="font-size: clamp(26px, 7.6vw, 49px);">J. Yasmin Zahara</span><span class="ta-only">J. யாஸ்மின் ஜஹாரா</span></span>
         <span class="with rv" style="--d:.7s"><span class="en-only">with</span><span class="ta-only">மற்றும்</span></span>
-        <span class="n foil rv" style="--d:.85s"><span class="en-only">S. Mohamed Eliyas</span><span class="ta-only">S. முஹம்மது இலியாஸ்</span></span>
+        <span class="n foil rv" style="--d:.85s"><span class="en-only" style="font-size: clamp(25px, 7.2vw, 48px);">S. Mohamed Eliyas</span><span class="ta-only">S. முஹம்மது இலியாஸ்</span></span>
       </div>
 
       <div class="rule rv" style="--d:1s;margin:20px auto"><i>۞</i></div>
@@ -449,7 +450,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     </div>
 
     <a class="venue-photo rv sc" target="_blank" rel="noopener" aria-label="Open H.P.M. Paradise Kalyana Mahal in Google Maps" href="https://www.google.com/maps/search/?api=1&query=H.P.M.+Paradise+Kalyana+Mahal+Ambattur+Industrial+Estate+Chennai+600053">
-      <img src="https://images.pexels.com/photos/33485968/pexels-photo-33485968.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Decorated Indian wedding venue" loading="lazy">
+      <img src="/assets/aistudio/0e5634c1-11ed-492d-95b5-976504d848e0_9990c90a.webp" alt="H.P.M. Paradise Kalyana Mahal, Ambattur" loading="lazy">
       <span><span class="en-only">Tap the photo to open the venue in Google Maps</span><span class="ta-only">படத்தைத் தொடங்கி Google Maps-ல் இடத்தைத் திறக்கவும்</span></span>
     </a>
 
